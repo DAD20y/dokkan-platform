@@ -1,0 +1,10 @@
+LIVE DOKKAN - سعود الجهني - 0558098176
+المدينة المنورة
+
+1. index.html -> ارفعه على vercel.com
+2. live-dokkan-onboarding.html -> واجهة ربط سلة
+3. INTEGRATION_CODE.py -> كود Salla OAuth الحقيقي
+4. دليل_الاطلاق.txt -> خطوات الاطلاق
+5. artifacts/premium...html -> عرض سلة الرسمي باسمك
+
+الخطوة: افتح vercel وارفع index.html وسيعمل livedokkan.com

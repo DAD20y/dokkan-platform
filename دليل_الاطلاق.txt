@@ -1,0 +1,61 @@
+
+# LIVE DOKKAN - دليل الإطلاق الحقيقي على livedokkan.com
+
+## الخطوة 1: الدومين
+1. روح namecheap.com واشتر livedokkan.com (حوالي 45 ر.س سنة)
+2. في لوحة Namecheap > Domain List > Manage > Nameservers > Custom DNS > ضع:
+   ns1.vercel-dns.com
+   ns2.vercel-dns.com
+
+## الخطوة 2: الواجهة الأمامية (Frontend) - Vercel
+1. روح vercel.com وسجل دخول بـ GitHub
+2. New Project > Upload > ارفع ملف live-dokkan-v2.html وسمه index.html
+3. Deploy - سيعطيك رابط vercel.app
+4. في إعدادات المشروع > Domains > أضف livedokkan.com - سيشتغل تلقائيا خلال 5 دقائق
+
+## الخطوة 3: الخادم الخلفي (Backend) - Railway.app
+1. روح railway.app وسجل
+2. New Project > Deploy from GitHub > ارفع ملف main.py
+3. Variables: أضف
+   SALLA_API_KEY=your_key
+   TIKTOK_SESSION_ID=xxx
+   ELEVENLABS_API_KEY=xxx
+   HEYGEN_API_KEY=xxx
+   TAP_SECRET_KEY=sk_live_xxx
+4. Deploy - سيعطيك رابط api.livedokkan.com
+
+## الخطوة 4: بوابة الدفع - Tap Payments (أهم شي)
+1. افتح حساب في tap.company (شركة سعودية مرخصة من SAMA)
+2. فعل حسابك (يطلب سجل تجاري أو وثيقة عمل حر - تقدر تطلعها من منصة العمل الحر مجانا)
+3. انسخ Secret Key وضعها في الكود:
+   tap = TapPayment(secret="sk_live_...")
+4. في ملف index.html غير زر الدفع ليستدعي:
+   fetch('https://api.livedokkan.com/api/create-payment', {method:'POST', body: {amount:919}})
+
+## الخطوة 5: ربط سلة - Salla Partners
+1. روح https://s.salla.dev
+2. Create App > اسمها LIVE DOKKAN
+3. Scopes: products.read, orders.read, orders.write
+4. Webhook: https://api.livedokkan.com/api/salla-webhook
+5. سيعطونك Client ID و Secret - ضعها في Railway
+
+## الخطوة 6: تيك توك - TikTok for Developers
+1. روح https://developers.tiktok.com
+2. Create App > TikTok Login Kit
+3. Redirect URI: https://livedokkan.com/auth/tiktok/callback
+4. سيعطونك Client Key
+
+## التكلفة الشهرية:
+- Vercel: مجانا
+- Railway: 5$ (20 ر.س)
+- VPS للبث: Hetzner 20$ (75 ر.س)
+- Tap: يأخذ 2.8% + 1 ر.س على كل عملية
+- المجموع: أقل من 100 ر.س شهريا
+
+## الربح:
+- تبيع باقة 919 ر.س
+- التكلفة 100 ر.س
+- صافي 819 ر.س لكل عميل
+- 20 عميل = 16,380 ر.س شهريا صافي
+
+ابدأ الآن!

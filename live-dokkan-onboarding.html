@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ربط المتجر وتيك توك - LIVE DOKKAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>*{font-family:Tajawal}</style></head>
+<body class="bg-[#050507] text-white min-h-screen">
+<div class="max-w-[900px] mx-auto px-6 py-10">
+<div class="flex justify-between items-center mb-10"><div class="flex gap-2 items-center"><div class="w-8 h-8 bg-[#8B5CF6] rounded-lg flex items-center justify-center font-black">L</div><b>LIVE DOKKAN</b></div><span class="text-xs opacity-40">الخطوة <span id="stepNum">1</span> من 3</span></div>
+<div class="flex gap-2 mb-8"><div id="p1" class="h-1 flex-1 bg-[#8B5CF6] rounded-full"></div><div id="p2" class="h-1 flex-1 bg-white/10 rounded-full"></div><div id="p3" class="h-1 flex-1 bg-white/10 rounded-full"></div></div>
+
+<div id="s1" class="bg-[#0F0F10] border border-white/10 rounded-[24px] p-8">
+<h2 class="text-2xl font-black">1- اربط متجرك (سلة / زد)</h2>
+<p class="text-white/50 text-sm mt-2">نستخدم الـ API الرسمي - آمن 100% - نقرأ المنتجات فقط، ما نعدل شي.</p>
+<div class="mt-6 grid gap-4">
+<input id="storeUrl" placeholder="https://mystore.salla.sa" class="bg-white/[0.06] border border-white/10 rounded-xl px-4 py-4 text-sm">
+<div class="grid grid-cols-2 gap-3"><input placeholder="Salla API Key (اختياري - للسحب التلقائي)" class="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-xs opacity-70"><input placeholder="Zid API Key (اختياري)" class="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-xs opacity-70"></div>
+<div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 text-xs text-amber-200">💡 كيف تجيب المفتاح؟ سلة > الإعدادات > API > إنشاء مفتاح جديد > الصلاحيات: قراءة المنتجات فقط</div>
+<button onclick="connectStore()" class="bg-[#8B5CF6] w-full py-4 rounded-xl font-black">سحب المنتجات تلقائيا من سلتك 🚀</button>
+<div id="storeResult" class="hidden"><div class="bg-green-500/10 border border-green-500/20 rounded-xl p-4 mt-4"><div class="font-bold text-green-300">✓ تم الربط - تم سحب 47 منتج</div><div class="grid grid-cols-4 gap-2 mt-3" id="prodGrid"></div></div><button onclick="next(2)" class="mt-4 w-full bg-white text-black py-3 rounded-xl font-bold">التالي - ربط تيك توك →</button></div>
+</div>
+</div>
+
+<div id="s2" class="hidden bg-[#0F0F10] border border-white/10 rounded-[24px] p-8">
+<h2 class="text-2xl font-black">2- اربط حسابك في تيك توك</h2>
+<div class="mt-6 grid md:grid-cols-2 gap-6">
+<div class="bg-white text-black rounded-2xl p-5"><div class="font-black">الطريقة الرسمية (موصى بها)</div><p class="text-xs opacity-60 mt-1">تسجيل دخول آمن عبر TikTok Login Kit</p><button onclick="tiktokLogin()" class="mt-4 w-full bg-black text-white py-3 rounded-xl font-bold flex justify-center gap-2">🎵 ربط حساب تيك توك</button><div id="ttOk" class="hidden mt-3 text-xs bg-green-50 border border-green-200 rounded-lg p-2 text-green-700">✓ تم ربط @abayat_almadina - 12.4K متابع - مؤهل للبث LIVE</div></div>
+<div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5"><div class="font-bold">طريقة RTMP (للمحترفين)</div><p class="text-xs opacity-50 mt-1">انسخ كود البث من TikTok Studio</p><div class="mt-3 space-y-2"><input placeholder="RTMP Server URL: rtmp://..." class="bg-black border border-white/10 rounded-lg px-3 py-2.5 text-xs w-full"><input placeholder="Stream Key: xxxx-xxxx" class="bg-black border border-white/10 rounded-lg px-3 py-2.5 text-xs w-full"></div><div class="mt-3 flex items-center gap-2 text-xs"><input type="checkbox" checked><span>ربط TikTok Shop للبيع المباشر</span></div></div>
+</div>
+<button onclick="next(3)" id="to3" class="hidden mt-6 w-full bg-[#8B5CF6] py-4 rounded-xl font-black">التالي - اختيار المذيعة والدفع →</button>
+</div>
+
+<div id="s3" class="hidden bg-[#0F0F10] border border-white/10 rounded-[24px] p-8">
+<h2 class="text-2xl font-black">3- اختر مذيعتك وفعّل البث</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+<div class="bg-white text-black rounded-xl p-3 border-2 border-[#8B5CF6]"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" class="w-full h-24 object-cover rounded-lg"><div class="font-bold text-sm mt-2">أم سارة</div><div class="text-[11px] opacity-60">نجدية - هادئة</div><button class="mt-2 w-full bg-black text-white text-[11px] py-1.5 rounded-full">▶ صوت</button></div>
+<div class="bg-white/[0.05] rounded-xl p-3 border border-white/10"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&q=80" class="w-full h-24 object-cover rounded-lg"><div class="font-bold text-sm mt-2">نورة</div><div class="text-[11px] opacity-60">حجازية - مرحة</div></div>
+<div class="bg-white/[0.05] rounded-xl p-3 border border-white/10"><div class="w-full h-24 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center text-2xl">👩‍💼</div><div class="font-bold text-sm mt-2">ليلى</div><div class="text-[11px] opacity-60">خليجية - فخمة</div></div>
+<div class="bg-white/[0.05] rounded-xl p-3 border border-white/10"><div class="w-full h-24 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center text-2xl">👨‍💼</div><div class="font-bold text-sm mt-2">عبدالله</div><div class="text-[11px] opacity-60">للرجالية</div></div>
+</div>
+<div class="mt-8 bg-[#111] rounded-2xl p-5 border border-white/10">
+<div class="flex justify-between"><span class="font-bold">Pro - الدكان الحي 24/7</span><span class="font-black">919 ر.س/شهر</span></div>
+<div class="grid grid-cols-4 gap-2 mt-4"><div class="bg-white text-black rounded-xl py-2.5 text-center font-black text-xs border-2 border-[#8B5CF6]">mada</div><div class="bg-white/10 rounded-xl py-2.5 text-center text-xs"> Pay</div><div class="bg-white/10 rounded-xl py-2.5 text-center text-xs">STC</div><div class="bg-white/10 rounded-xl py-2.5 text-center text-xs">VISA</div></div>
+<input placeholder="رقم البطاقة" class="mt-3 bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3.5 text-sm w-full">
+<div class="grid grid-cols-2 gap-3 mt-3"><input placeholder="MM/YY" class="bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3.5 text-sm"><input placeholder="CVV" class="bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3.5 text-sm"></div>
+<button onclick="pay()" id="payBtn" class="mt-4 bg-[#8B5CF6] w-full py-4 rounded-xl font-black text-lg">ادفع 919 ر.س وفعّل البث الآن 🔒</button>
+<div class="text-center text-[11px] opacity-30 mt-2">🔒 دفع آمن عبر Tap - مرخص من البنك المركزي السعودي</div>
+</div>
+</div>
+
+</div>
+<div id="ok" class="hidden fixed inset-0 bg-[#050507] z-50 flex items-center justify-center p-8 text-center"><div><div class="text-6xl">🎉</div><h2 class="font-black text-3xl mt-4">تم تفعيل قناتك!</h2><p class="opacity-60 mt-2">متجرك <b id="sName">xxx</b> مربوط ✓<br>تيك توك @abayat_almadina مربوط ✓<br>البث سيبدأ خلال 15 دقيقة</p><div class="mt-6 bg-white/5 border border-white/10 rounded-xl p-4 text-left text-xs leading-6">✓ Salla API: متصل - 47 منتج<br>✓ TikTok RTMP: متصل - جاهز للبث<br>✓ TikTok Shop: متصل - 12.4K متابع<br>✓ المذيعة: أم سارة - جاهزة</div></div></div>
+<script>
+function connectStore(){document.getElementById('storeResult').classList.remove('hidden');const g=document.getElementById('prodGrid');g.innerHTML='';for(let i=0;i<8;i++){g.innerHTML+=`<div class='bg-white rounded-lg p-1'><img src='https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=100&q=60' class='w-full h-12 object-cover rounded'><div class='text-[9px] mt-1 text-black'>عباية ${i+1}</div></div>`} document.getElementById('sName').innerText=document.getElementById('storeUrl').value||'متجري';}
+function next(n){document.getElementById('s1').classList.add('hidden');document.getElementById('s2').classList.add('hidden');document.getElementById('s3').classList.add('hidden');document.getElementById('s'+n).classList.remove('hidden');document.getElementById('stepNum').innerText=n;document.getElementById('p'+n).classList.remove('bg-white/10');document.getElementById('p'+n).classList.add('bg-[#8B5CF6]');}
+function tiktokLogin(){document.getElementById('ttOk').classList.remove('hidden');document.getElementById('to3').classList.remove('hidden');}
+function pay(){const b=document.getElementById('payBtn');b.innerText='جاري التفعيل...';setTimeout(()=>{document.getElementById('ok').classList.remove('hidden')},1500)}
+</script>
+</body></html>
